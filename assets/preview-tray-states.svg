@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="84" viewBox="0 0 560 84" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect width="560" height="84" rx="12" fill="#1a1a1a" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+
+  <!-- Green: Quota free -->
+  <g transform="translate(20, 20)">
+    <rect width="36" height="36" rx="8" fill="#22c55e"/>
+    <text x="18" y="25.5" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+    <text x="46" y="16" font-size="11.5" font-weight="600" fill="#ededed">Green</text>
+    <text x="46" y="31" font-size="9.5" fill="#9ca3af">&gt;5% free quota</text>
+  </g>
+
+  <!-- Red: Depleted -->
+  <g transform="translate(158, 20)">
+    <rect width="36" height="36" rx="8" fill="#f87171"/>
+    <text x="18" y="25.5" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+    <text x="46" y="16" font-size="11.5" font-weight="600" fill="#ededed">Red</text>
+    <text x="46" y="31" font-size="9.5" fill="#9ca3af">≤5% depleted</text>
+  </g>
+
+  <!-- Blue: Auth required -->
+  <g transform="translate(292, 20)">
+    <rect width="36" height="36" rx="8" fill="#60a5fa"/>
+    <text x="18" y="25.5" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+    <text x="46" y="16" font-size="11.5" font-weight="600" fill="#ededed">Blue</text>
+    <text x="46" y="31" font-size="9.5" fill="#9ca3af">Auth required</text>
+  </g>
+
+  <!-- Gray: Offline -->
+  <g transform="translate(426, 20)">
+    <rect width="36" height="36" rx="8" fill="#6b7280"/>
+    <text x="18" y="25.5" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">9</text>
+    <text x="46" y="16" font-size="11.5" font-weight="600" fill="#ededed">Gray</text>
+    <text x="46" y="31" font-size="9.5" fill="#9ca3af">Offline / no data</text>
+  </g>
+</svg>

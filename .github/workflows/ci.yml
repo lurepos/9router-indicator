@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_TARGET: x86_64-pc-windows-msvc
+
+jobs:
+  build-windows:
+    name: Build & Check (Windows x64)
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ env.RUST_TARGET }}
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+        continue-on-error: true
+
+      - name: Run cargo check
+        run: cargo check --target ${{ env.RUST_TARGET }}
+
+      - name: Run clippy
+        run: cargo clippy --target ${{ env.RUST_TARGET }} --all-targets
+        continue-on-error: true
+
+      - name: Run unit tests
+        run: cargo test --target ${{ env.RUST_TARGET }}
+
+      - name: Build release binary
+        run: cargo build --release --target ${{ env.RUST_TARGET }}
+
+      - name: Upload CI binary artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 9router-indicator-windows-x64-ci
+          path: target/${{ env.RUST_TARGET }}/release/9router-indicator.exe
+          retention-days: 7
+          if-no-files-found: error
